@@ -18,3 +18,21 @@ All listings live in **`records.js`** — that file is the only thing you edit:
 The page has search, sorting, and a **"Copy Reddit table"** button that
 generates a ready-to-paste Reddit markdown post (terms + table of available
 records + link back to the page), so sale posts never need hand-built tables.
+
+## Auto-pricing from Discogs (`scripts/discogs-pricing.js`)
+
+Instead of editing `records.js` by hand, you can generate it from your
+Discogs collection with market pricing filled in:
+
+```
+DISCOGS_TOKEN=your-token node scripts/discogs-pricing.js --discount 0.85
+```
+
+For each record in your collection it pulls Discogs' suggested price for
+your graded condition (requires seller settings enabled on your Discogs
+account), plus the current lowest listing, applies the optional discount,
+and rewrites the `RECORDS` list (leaving `SELLER_INFO` alone). Records
+without pricing data or condition grades get `TODO` notes to review.
+Add `--dry-run` to preview without writing.
+
+Keep the token out of the repo — pass it via the environment variable only.
